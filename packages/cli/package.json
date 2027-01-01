@@ -1,0 +1,21 @@
+{
+  "name": "@mergebill/cli",
+  "version": "1.0.0",
+  "description": "MergeBill command line: scan any git repository and get its maintenance bill",
+  "type": "module",
+  "bin": {
+    "mergebill": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "dev": "tsup src/index.ts --format esm --watch"
+  },
+  "dependencies": {
+    "@mergebill/engine": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.0"
+  }
+}

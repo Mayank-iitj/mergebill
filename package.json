@@ -1,0 +1,14 @@
+{
+  "name": "mergebill",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build -w @mergebill/engine && npm run build -w @mergebill/cli && npm run build -w @mergebill/web",
+    "test": "npm run test -w @mergebill/engine",
+    "scan": "npm run scan -w @mergebill/cli --",
+    "web": "npm run dev -w @mergebill/web",
+    "demo:data": "node scripts/gen-demo.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
