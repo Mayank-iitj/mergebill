@@ -74,11 +74,11 @@ const SECTIONS: Array<{ title: string; paras: string[] }> = [
 export default function TermsPage() {
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-3xl px-5 pb-10 pt-16 sm:px-8">
-          <div className="kicker mb-3">Legal</div>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink">Terms of service</h1>
-          <p className="mt-3 text-sm text-muted">Effective January 1, 2027 · MergeBill, Inc. · legal@mergebill.dev</p>
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(50% 70% at 15% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 70%)' }} />
+        <div className="mx-auto max-w-3xl px-5 pb-12 pt-16 sm:px-8 sm:pt-20">
+          <h1 className="display text-[38px] text-ink sm:text-[52px]">Terms of service</h1>
+          <p className="mt-4 text-sm text-muted">Effective January 1, 2027 · MergeBill, Inc. · legal@mergebill.dev</p>
         </div>
       </section>
       <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8">

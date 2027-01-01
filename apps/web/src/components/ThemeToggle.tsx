@@ -28,6 +28,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-pressed={dark}
       title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={clsxBtn(className)}
     >
@@ -38,7 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
 function clsxBtn(extra?: string) {
   return [
-    'inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink hover:border-line-strong',
+    'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-all duration-150 hover:border-line-strong hover:text-ink active:scale-95',
     extra ?? '',
   ].join(' ');
 }

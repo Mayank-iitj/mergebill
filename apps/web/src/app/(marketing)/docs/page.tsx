@@ -20,11 +20,11 @@ const TOC = [
 export default function DocsPage() {
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 pb-10 pt-16 sm:px-8">
-          <div className="kicker mb-3">Documentation</div>
-          <h1 className="max-w-2xl text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Run it on your repository in five minutes</h1>
-          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-2">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(50% 70% at 15% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 70%)' }} />
+        <div className="mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-8 sm:pt-20">
+          <h1 className="display max-w-3xl text-[38px] text-ink sm:text-[52px]">Run it on your repository in five minutes</h1>
+          <p className="lead mt-5 max-w-2xl">
             MergeBill is an analysis engine with three surfaces: a CLI that runs anywhere git runs, a JSON API, and the hosted dashboard you can explore in the <Link href="/dashboard" className="text-accent underline">live demo</Link>. All three return the same numbers.
           </p>
         </div>
@@ -33,9 +33,9 @@ export default function DocsPage() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[200px_1fr]">
         <aside className="hidden lg:block">
           <nav className="sticky top-24 space-y-1" aria-label="On this page">
-            <div className="kicker mb-2">On this page</div>
+            <div className="mb-2 px-2 text-[12px] font-semibold text-ink">On this page</div>
             {TOC.map((t) => (
-              <a key={t.href} href={t.href} className="block rounded-md px-2 py-1.5 text-[13px] text-ink-2 hover:bg-surface-2 hover:text-ink">
+              <a key={t.href} href={t.href} className="block rounded-lg px-2 py-1.5 text-[13px] text-muted transition-colors hover:bg-surface-2 hover:text-ink">
                 {t.label}
               </a>
             ))}

@@ -68,11 +68,11 @@ const SECTIONS = [
 export default function SecurityPage() {
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-3xl px-5 pb-12 pt-16 sm:px-8">
-          <div className="kicker mb-3">Trust</div>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Security at MergeBill</h1>
-          <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(50% 70% at 15% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 70%)' }} />
+        <div className="mx-auto max-w-3xl px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+          <h1 className="display text-[38px] text-ink sm:text-[52px]">Security at MergeBill</h1>
+          <p className="lead mt-5">
             MergeBill asks for read access to your git history and answers one question. The design keeps that footprint as small as possible: no source retention, no model providers, least-privilege GitHub access, and payments handled entirely by Stripe.
           </p>
         </div>

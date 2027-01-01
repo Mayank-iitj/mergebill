@@ -33,11 +33,12 @@ interface SurvivalDatum {
 const tooltipStyle: React.CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--line)',
-  borderRadius: 10,
+  borderRadius: 12,
   fontSize: 12,
   color: 'var(--ink)',
-  boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
-  padding: '8px 10px',
+  boxShadow: 'var(--shadow-pop)',
+  padding: '10px 12px',
+  minWidth: 150,
 };
 
 function BillTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: BillPoint }> }) {
@@ -77,7 +78,7 @@ export function BillTrendChart({ data, height = 260 }: { data: BillPoint[]; heig
     <div style={{ width: '100%', height }} className="relative">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: -4, bottom: 0 }} barCategoryGap="28%">
-          <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="0" />
+          <CartesianGrid vertical={false} stroke="var(--line)" strokeOpacity={0.9} />
           <XAxis
             dataKey="label"
             tick={{ fill: 'var(--muted)', fontSize: 11 }}

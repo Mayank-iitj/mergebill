@@ -82,60 +82,73 @@ export default function PricingPage() {
   const s = orgSummary();
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8">
-          <div className="max-w-2xl">
-            <div className="kicker mb-3">Pricing</div>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Priced like a tool, not a headcount.</h1>
-            <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(50% 70% at 15% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 70%)' }} />
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pt-20">
+          <div className="max-w-3xl">
+            <h1 className="display text-[38px] text-ink sm:text-[52px]">Priced like a tool, not a headcount.</h1>
+            <p className="lead mt-5">
               The demo workspace on this site costs <span className="tnum font-semibold text-ink">{money(s.bill?.mid ?? null)}/month</span> in measured rework and reverts at its stated assumptions — more than three times the Team plan, and close to Scale. If MergeBill does not find more than the subscription price in rework you did not know about, cancel.
             </p>
             <p className="mt-2 text-xs text-muted">All paid plans include a 14-day free trial. Annual billing gets two months free. Prices in USD, excluding tax.</p>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {TIERS.map((t) => (
-              <div key={t.name} className={`card flex flex-col p-6 ${'featured' in t && t.featured ? 'border-accent/40 ring-1 ring-accent/20' : ''}`}>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-ink">{t.name}</span>
-                  {'featured' in t && t.featured ? <span className="rounded border border-accent/25 bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">Most popular</span> : null}
-                </div>
-                <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className="tnum text-4xl font-semibold tracking-tight text-ink">{t.price}</span>
-                  <span className="text-xs text-muted">{t.per}</span>
-                </div>
-                {'annual' in t && t.annual ? <div className="tnum mt-1 text-xs text-muted">or {t.annual}</div> : <div className="mt-1 text-xs text-transparent">·</div>}
-                <p className="mt-3 text-sm leading-relaxed text-muted">{t.blurb}</p>
-                <ul className="mt-5 flex-1 space-y-2">
-                  {t.features.map((f) => (
-                    <li key={f} className="flex gap-2 text-[13px] leading-snug text-ink-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-good" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  {t.cta === 'checkout' ? (
-                    <CheckoutButton plan={t.plan} variant={'featured' in t && t.featured ? 'primary' : 'secondary'}>
-                      {t.ctaLabel}
-                    </CheckoutButton>
+            {TIERS.map((t) => {
+              const featured = 'featured' in t && t.featured;
+              return (
+                <div
+                  key={t.name}
+                  className={
+                    featured
+                      ? 'relative flex flex-col rounded-[14px] bg-ink p-6 text-surface'
+                      : 'card card-hover flex flex-col p-6'
+                  }
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={featured ? 'text-sm font-semibold text-surface' : 'text-sm font-semibold text-ink'}>{t.name}</span>
+                    {featured ? (
+                      <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-ink">Most popular</span>
+                    ) : null}
+                  </div>
+                  <div className="mt-4 flex items-baseline gap-1.5">
+                    <span className={featured ? 'tnum text-[36px] font-semibold tracking-[-0.03em] text-surface' : 'tnum text-[36px] font-semibold tracking-[-0.03em] text-ink'}>{t.price}</span>
+                    <span className={featured ? 'text-xs text-surface/60' : 'text-xs text-muted'}>{t.per}</span>
+                  </div>
+                  {'annual' in t && t.annual ? (
+                    <div className={featured ? 'tnum mt-1 text-xs text-surface/60' : 'tnum mt-1 text-xs text-muted'}>or {t.annual}</div>
                   ) : (
-                    <Link
-                      href={t.href}
-                      className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-ink hover:border-line-strong"
-                    >
-                      {t.ctaLabel}
-                    </Link>
+                    <div className="mt-1 text-xs text-transparent">·</div>
                   )}
+                  <p className={featured ? 'mt-3 text-sm leading-relaxed text-surface/70' : 'mt-3 text-sm leading-relaxed text-muted'}>{t.blurb}</p>
+                  <ul className="mt-5 flex-1 space-y-2.5">
+                    {t.features.map((f) => (
+                      <li key={f} className={featured ? 'flex gap-2 text-[13px] leading-snug text-surface/85' : 'flex gap-2 text-[13px] leading-snug text-ink-2'}>
+                        <Check className={featured ? 'mt-0.5 h-3.5 w-3.5 shrink-0 text-accent' : 'mt-0.5 h-3.5 w-3.5 shrink-0 text-good'} /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    {t.cta === 'checkout' ? (
+                      <CheckoutButton plan={t.plan} variant={featured ? 'primary' : 'secondary'}>
+                        {t.ctaLabel}
+                      </CheckoutButton>
+                    ) : (
+                      <Link href={t.href} className={featured ? 'btn btn-accent h-10 w-full px-4 text-[13px]' : 'btn btn-secondary h-10 w-full px-4 text-[13px] shadow-none hover:shadow-none'}>
+                        {t.ctaLabel}
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-line bg-surface-2/30">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight text-ink">Compare plans</h2>
+      <section className="border-b border-line bg-surface-2/40">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <h2 className="display text-[30px] text-ink sm:text-[36px]">Compare plans</h2>
           <div className="card mt-6 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">

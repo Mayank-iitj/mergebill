@@ -48,8 +48,8 @@ export function CheckoutButton({
         onClick={start}
         disabled={loading}
         className={clsx(
-          'inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-opacity disabled:opacity-60',
-          variant === 'primary' ? 'bg-ink text-surface hover:opacity-90' : 'border border-line bg-surface text-ink hover:border-line-strong',
+          'btn h-10 w-full px-4 text-[13px] disabled:opacity-60',
+          variant === 'primary' ? 'btn-accent' : 'btn-secondary shadow-none hover:shadow-none',
         )}
       >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
