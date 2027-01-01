@@ -21,7 +21,7 @@ git push -u origin main
 ## 2. Create the Amplify app
 
 1. Open the AWS Amplify console in the region you want the app in (for example `us-east-1`), then choose **Create new app**.
-2. Choose **GitHub**, authorize Amplify if prompted, and select the `mergebill` repository and the `main` branch.
+2. Choose **GitHub**, authorize Amplify if prompted (on GitHub, grant the AWS Amplify app access to the private `Mayank-iitj/mergebill` repository), and select the `mergebill` repository and the `main` branch.
 3. Tick **My app is a monorepo** and set the app root to `apps/web`.
 
    This makes Amplify set `AMPLIFY_MONOREPO_APP_ROOT=apps/web`, which must match `appRoot` in `amplify.yml`.
