@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { Check, Terminal } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { AssumptionsSimulator } from '@/components/AssumptionsSimulator';
@@ -6,10 +7,12 @@ import { CheckoutButton } from '@/components/CheckoutButton';
 import { orgUnits } from '@/lib/agg';
 import { demo, methodology, ORG_MONTHLY_FACTOR, ORG_WINDOW_MONTHS } from '@/lib/data';
 import { money } from '@/lib/format';
+import { siteOrigin } from '@/lib/site';
 
 export const metadata = { title: 'Settings' };
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const site = siteOrigin(await headers(), 'http://localhost:3000');
   const units = orgUnits();
   const matured = units.filter((u) => u.rework['30d'] !== null);
   const reworkLines = matured.reduce((a, u) => a + u.size.added * (u.rework['30d'] as number), 0);
@@ -130,7 +133,7 @@ export default function SettingsPage() {
               </div>
             ))}
           </div>
-          <pre className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface-2/60 p-3.5 font-mono text-[11.5px] leading-relaxed text-ink-2">{`curl ${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/api/repos/storefront-web`}</pre>
+          <pre className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface-2/60 p-3.5 font-mono text-[11.5px] leading-relaxed text-ink-2">{`curl ${site}/api/repos/storefront-web`}</pre>
           <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-muted">
             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-good" />
             <span>

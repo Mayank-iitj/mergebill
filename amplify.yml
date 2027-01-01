@@ -1,0 +1,38 @@
+# AWS Amplify Hosting build spec for MergeBill.
+#
+# MergeBill is a Next.js 15 app (server rendering + route handlers) inside an
+# npm workspace monorepo. When connecting the repository in the Amplify console,
+# tick "My app is a monorepo" and set the app root to `apps/web`; Amplify then
+# sets AMPLIFY_MONOREPO_APP_ROOT=apps/web, which must match `appRoot` below.
+#
+# Full setup steps: docs/deploy-amplify.md
+version: 1
+applications:
+  - appRoot: apps/web
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - nvm use 22 || nvm install 22
+            - node --version
+            - npm ci --include=dev --cache .npm --prefer-offline --no-audit --no-fund
+        build:
+          commands:
+            # Copies the variables configured in the Amplify console into
+            # apps/web/.env.production so the Next.js server can read them at
+            # runtime (Amplify's SSR compute does not inherit console variables).
+            - node scripts/write-amplify-env.mjs
+            # The web app imports types from @mergebill/engine, so the engine
+            # must be compiled before `next build`.
+            - npm run build -w @mergebill/engine
+            - npm run build -w @mergebill/web
+      artifacts:
+        baseDirectory: apps/web/.next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .npm/**/*
+          - node_modules/**/*
+          - apps/web/.next/cache/**/*

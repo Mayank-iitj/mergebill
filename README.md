@@ -31,6 +31,7 @@ Supporting documents:
 - [`docs/methodology.md`](docs/methodology.md) — every formula, anchor, weight and attribution rule.
 - [`docs/security.md`](docs/security.md) — trust boundaries, what data is read, what is stored, headers, secrets.
 - [`docs/runbook.md`](docs/runbook.md) — local development, environment variables, deploy checklist, failure modes.
+- [`docs/deploy-amplify.md`](docs/deploy-amplify.md) — deploying the hosted app to AWS Amplify Hosting: build spec, environment variables, custom domain, verification.
 
 ---
 

@@ -5,7 +5,11 @@ out
 *.log
 .env
 .env.local
+.env.production
+.env.*.local
+!.env.example
 .DS_Store
 coverage
 tmp
 *.tsbuildinfo
+.npm

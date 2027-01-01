@@ -10,8 +10,9 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'recharts'],
   },
-  // The monorepo root owns the lockfile; trace files from there so the standalone
-  // output and file tracing include the workspace packages.
+  // The monorepo root owns the lockfile; trace files from there so Next.js file
+  // tracing includes the workspace packages. Keep the default `.next` output:
+  // AWS Amplify Hosting's Next.js SSR compute expects it (no standalone/export).
   outputFileTracingRoot: path.join(__dirname, '../..'),
   async headers() {
     return [

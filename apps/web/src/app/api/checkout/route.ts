@@ -1,3 +1,5 @@
+import { siteOrigin } from '@/lib/site';
+
 const PRICE_ENV: Record<string, string> = {
   team: 'STRIPE_PRICE_TEAM',
   scale: 'STRIPE_PRICE_SCALE',
@@ -29,7 +31,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin).replace(/\/$/, '');
+  const site = siteOrigin(req.headers, new URL(req.url).origin);
   const form = new URLSearchParams();
   form.set('mode', 'subscription');
   form.set('line_items[0][price]', price);

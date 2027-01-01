@@ -71,6 +71,10 @@ Next.js loads `apps/web/.env.local` automatically, and the workspace scripts (`n
 
 After every deploy, state resets: there is no database, so nothing survives a restart except the committed bundle.
 
+### AWS Amplify Hosting
+
+The repository ships an `amplify.yml` build spec for AWS Amplify Hosting (Next.js 15 SSR on the `apps/web` workspace) and a step-by-step guide in [`deploy-amplify.md`](deploy-amplify.md). In short: connect the repository in the Amplify console, tick **My app is a monorepo** with app root `apps/web`, optionally add environment variables, deploy, then set `NEXT_PUBLIC_SITE_URL` to the Amplify or custom domain and redeploy. Amplify runs the build; do not use the supervised `next start` process there.
+
 ## 6. Routine tasks
 
 **Regenerate the demo workspace.**
@@ -130,4 +134,4 @@ Nothing else is written by the web app at runtime. The CLI writes only the files
 
 ## 9. Not covered by this runbook
 
-The repository contains no automation for provisioning a host, TLS certificates, Stripe webhooks, GitHub App registration, backups or multi-tenant user management. Those are deliberately out of scope for this build; see `README.md` ("Status and limits") and `DECISIONS.md`.
+The repository contains no automation for provisioning an AWS account, Amplify app, or DNS records (those are one-time console or CloudFormation steps; see `docs/deploy-amplify.md`), and no automation for Stripe webhooks, GitHub App registration, backups or multi-tenant user management. Those are deliberately out of scope for this build; see `README.md` ("Status and limits") and `DECISIONS.md`.
