@@ -12,7 +12,8 @@ const nextConfig = {
   },
   // The monorepo root owns the lockfile; trace files from there so Next.js file
   // tracing includes the workspace packages. Keep the default `.next` output:
-  // AWS Amplify Hosting's Next.js SSR compute expects it (no standalone/export).
+  // both Amplify Hosting's Next.js SSR compute and the Gen 3 Next.js adapter
+  // consume the standard build (no standalone/export).
   outputFileTracingRoot: path.join(__dirname, '../..'),
   async headers() {
     return [

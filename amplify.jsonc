@@ -1,0 +1,23 @@
+{
+  // AWS Amplify (Gen 3) build configuration for MergeBill.
+  //
+  // Amplify Gen 3 reads this file from the repository root instead of the
+  // Amplify Hosting `amplify.yml`. The app is a Next.js 15 workspace member at
+  // apps/web, so the build compiles the workspace engine first, then runs the
+  // Amplify Next.js adapter from the app directory. The adapter runs the app's
+  // `next build` and writes the deployable output to apps/web/.amplify.
+  //
+  // Environment variables and secrets are managed per environment with
+  // `aws amplifygen3 var set` and are available to both the build and runtime.
+  // See docs/deploy-amplify.md.
+  "name": "mergebill",
+  "deploy": {
+    "install": "npm ci --include=dev",
+    "build": "npm run build -w @mergebill/engine && cd apps/web && npx --yes @aws-amplifygen3/adapter-nextjs@1.1.1",
+    "output_directory": "apps/web/.amplify"
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

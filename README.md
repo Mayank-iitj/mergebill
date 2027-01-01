@@ -111,7 +111,7 @@ All screenshots show the hosted app running against the committed **synthetic de
 - **Deterministic demo data**: `npm run demo:data` generates three synthetic git repositories, runs the real engine over them, and writes `apps/web/src/data/demo.json` — seeded and pinned to a fixed analysis date.
 - **48 Vitest tests** covering attribution, survival, reverts, hygiene weights, bill math, MRS scoring, renormalisation and the maturing rule.
 - **Explainable by construction**: formulas live in one exported `METHODOLOGY` object that the docs, API and UI all read from.
-- **Deployment ready**: `amplify.yml` for AWS Amplify Hosting, a production build verified from a clean clone, and a documented environment-variable path.
+- **Deployment ready**: configuration for both AWS Amplify (Gen 3, `amplify.jsonc`) and Amplify Hosting (`amplify.yml`), a production build verified from a clean clone, and a documented environment-variable path.
 
 ---
 
@@ -156,7 +156,7 @@ The web app never analyses repositories at request time. It renders the committe
 | `packages/cli` | `@mergebill/cli` | `mergebill scan` — terminal, JSON and standalone HTML reports; CI gate. |
 | `apps/web` | `@mergebill/web` | Next.js 15 dashboard, marketing pages, JSON API. 19 routes (7 marketing, 7 dashboard, 5 API). |
 | `scripts/gen-demo.mjs` | — | Builds the synthetic demo workspace with the real engine. |
-| `scripts/write-amplify-env.mjs` | — | Copies Amplify console variables into `apps/web/.env.production` at build time. |
+| `scripts/write-amplify-env.mjs` | — | Copies Amplify Hosting console variables into `apps/web/.env.production` at build time (legacy Hosting only). |
 
 ---
 
@@ -330,9 +330,10 @@ mergebill/
 │   └── src/                        analysis, attribution, survival, hygiene, complexity, duplication, score, methodology, git
 ├── packages/cli/                   @mergebill/cli — terminal, JSON, HTML reports and CI gate
 ├── scripts/gen-demo.mjs            synthetic repositories → demo.json via the real engine
-├── scripts/write-amplify-env.mjs   Amplify console variables → apps/web/.env.production
+├── scripts/write-amplify-env.mjs   Amplify Hosting variables → apps/web/.env.production
 ├── docs/                           methodology, security, runbook, Amplify deployment, assets
-├── amplify.yml                     AWS Amplify Hosting build spec
+├── amplify.jsonc                   AWS Amplify (Gen 3) build configuration
+├── amplify.yml                     Amplify Hosting (legacy) build spec
 ├── DECISIONS.md                    architecture decisions and trade-offs
 └── README.md
 ```
@@ -426,7 +427,7 @@ All variables are optional. The demo workspace runs with none of them set.
 
 `NEXT_PUBLIC_SITE_URL` is inlined at build time; the other variables are read per request on the server. Secret values never enter the client bundle.
 
-On AWS Amplify, set these in the Amplify console rather than committing a file. `scripts/write-amplify-env.mjs` copies them into `apps/web/.env.production` during the build so the SSR compute runtime can read them. See [`docs/deploy-amplify.md`](docs/deploy-amplify.md) for the secret-handling note.
+On AWS Amplify, set these in the Amplify console (Amplify Hosting) or with `aws amplifygen3 var set` (Gen 3) rather than committing a file. For Amplify Hosting, `scripts/write-amplify-env.mjs` copies them into `apps/web/.env.production` during the build so the SSR compute runtime can read them; Gen 3 delivers variables to the build and runtime natively. See [`docs/deploy-amplify.md`](docs/deploy-amplify.md) for details.
 
 ---
 
@@ -451,15 +452,21 @@ The CLI and web app share the engine build and are verified by building, running
 
 ## Deployment
 
-### AWS Amplify Hosting
+### AWS Amplify
 
-The repository is ready to deploy as a Next.js 15 SSR app on AWS Amplify Hosting's compute service:
+Both Amplify platforms are supported from the same repository. The app ARN tells you which one you have: an ARN containing `amplifygen3` is AWS Amplify (Gen 3); an ARN containing `amplify` is Amplify Hosting (legacy).
+
+**AWS Amplify (Gen 3)** reads `amplify.jsonc` at the repository root and ignores `amplify.yml`:
+
+- [`amplify.jsonc`](amplify.jsonc) — installs with `npm ci --include=dev`, builds the engine, runs the Amplify Next.js adapter in `apps/web`, and outputs `apps/web/.amplify`.
+- Deploy with `aws amplifygen3 deploy --app mergebill --env production`; pushing to the connected `main` branch also deploys production.
+- [`docs/deploy-amplify.md`](docs/deploy-amplify.md) — CLI walkthrough, environment variables and secrets, verification and troubleshooting.
+
+**Amplify Hosting (legacy)** reads `amplify.yml`:
 
 - [`amplify.yml`](amplify.yml) — monorepo app at `apps/web`: Node 22, `npm ci`, env generation, engine build, `next build`, `.next` artifacts and build cache.
 - [`scripts/write-amplify-env.mjs`](scripts/write-amplify-env.mjs) — writes the console variables to `apps/web/.env.production` at build time.
-- [`docs/deploy-amplify.md`](docs/deploy-amplify.md) — console walkthrough, environment variables, custom domain, verification commands and troubleshooting.
-
-In short: connect the GitHub repository, tick **My app is a monorepo** with app root `apps/web`, add optional environment variables, deploy, then set `NEXT_PUBLIC_SITE_URL` to your Amplify or custom domain and redeploy.
+- In short: connect the GitHub repository, tick **My app is a monorepo** with app root `apps/web`, add optional environment variables, deploy, then set `NEXT_PUBLIC_SITE_URL` to your Amplify or custom domain and redeploy.
 
 ### Any Node host
 
@@ -565,7 +572,7 @@ It measures follow-up work caused by code that did not survive 30 days: lines re
 | [`docs/methodology.md`](docs/methodology.md) | Every formula, anchor, weight, attribution rule and worked derivation |
 | [`docs/security.md`](docs/security.md) | Trust boundaries, what is read, what is stored, headers, secrets |
 | [`docs/runbook.md`](docs/runbook.md) | Local development, environment variables, deploy checklist, failure modes |
-| [`docs/deploy-amplify.md`](docs/deploy-amplify.md) | AWS Amplify Hosting setup, environment variables, custom domain, verification |
+| [`docs/deploy-amplify.md`](docs/deploy-amplify.md) | AWS Amplify (Gen 3) and Amplify Hosting setup, environment variables, custom domain, verification |
 | [`DECISIONS.md`](DECISIONS.md) | Architecture decisions, trade-offs and what is deliberately not built |
 | [`apps/web/.env.example`](apps/web/.env.example) | Environment variables with local defaults |
 
